@@ -77,7 +77,7 @@
             }
 
             try {
-                const response = await fetch(contextPath + '/member/join', {
+                const response = await fetch(contextPath + '/member/register', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
