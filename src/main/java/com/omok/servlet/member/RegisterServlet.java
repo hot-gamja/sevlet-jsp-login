@@ -53,13 +53,13 @@ public class RegisterServlet extends HttpServlet {
 
             JsonObject jsonRequest = gson.fromJson(sb.toString(), JsonObject.class);
 
-            String username = jsonRequest.has("username") ? jsonRequest.get("username").getAsString().trim() : "";
+            String loginId = jsonRequest.has("loginId") ? jsonRequest.get("loginId").getAsString().trim() : "";
             String password = jsonRequest.has("password") ? jsonRequest.get("password").getAsString().trim() : "";
             String name = jsonRequest.has("name") ? jsonRequest.get("name").getAsString().trim() : "";
             String email = jsonRequest.has("email") ? jsonRequest.get("email").getAsString().trim() : "";
 
             // 회원가입 처리 (Service 레이어에서 검증 수행)
-            boolean result = memberService.register(username, password, name, email.isEmpty() ? null : email);
+            boolean result = memberService.register(loginId, password, name, email.isEmpty() ? null : email);
 
             if (result) {
                 jsonResponse.addProperty("success", true);

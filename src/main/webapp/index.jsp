@@ -209,20 +209,22 @@
             hideError();
 
             try {
-                // FormData를 사용하여 POST 요청
-                const formData = new FormData();
-                formData.append('loginId', loginId);
-                formData.append('password', password);
-
+                // JSON으로 POST 요청
                 const response = await fetch('${pageContext.request.contextPath}/member/login', {
                     method: 'POST',
-                    body: formData
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        loginId: loginId,
+                        password: password
+                    })
                 });
 
                 const data = await response.json();
 
                 if (data.success === true) {
-                    // 로그인 성공 - 게시판 페이지로 이동
+                    // 로그인 성공 - 보드 페이지로 이동
                     window.location.href = '${pageContext.request.contextPath}/board';
                 } else {
                     // 로그인 실패
